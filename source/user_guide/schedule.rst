@@ -44,3 +44,22 @@ watch time:
 No events will be recorded for this trigger outside of watch time - you will
 receive no notifications, and the event history page will be empty
 (see :doc:`/user_guide/trigger_page`).
+
+
+.. _holiday-schedules:
+
+Holidays
+--------
+
+Once an administrator has :ref:`configured a holiday calendar <holiday-calendar-config>`,
+you can select **Mute on holidays** separately on a trigger or a
+subscription. Moira evaluates holiday dates in the schedule's time zone.
+
+* On a trigger, Moira suppresses events during the holiday. When watch time
+  resumes, Moira reports a change if the state still differs from its
+  pre-holiday state.
+* On a subscription, Moira defers delivery until the next time its schedule
+  allows on a non-holiday. The original trigger event remains in the history.
+
+In the API, set ``mute_on_holidays`` to ``true`` on the trigger or
+subscription. The default is ``false``.

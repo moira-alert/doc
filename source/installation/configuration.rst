@@ -142,6 +142,42 @@ Web contact fields:
    :alt: WEB UI example
    :width: 575
 
+.. _grafana-explore-links:
+
+Grafana Explore Links
+^^^^^^^^^^^^^^^^^^^^^
+
+To let users open a trigger target in Grafana Explore, set both
+``grafana_url`` (the Grafana base URL) and ``grafana_datasource_id``
+(the data source UID in Grafana) in ``api.yml``. Set them under ``local``
+for local Graphite or on the corresponding entry in ``graphite_remote``
+or ``prometheus_remote``, as shown above. The Grafana icon beside a target
+opens Explore with that cluster's data source and the target query selected.
+
+.. _holiday-calendar-config:
+
+Holiday Calendar
+----------------
+
+To enable :ref:`holiday muting <holiday-schedules>`, place an iCalendar
+(``.ics``) file where the checker and notifier can read it. Add this
+top-level section to ``checker.yml`` and ``notifier.yml`` and restart the
+services to load the calendar. In ``api.yml``, set
+``holiday_calendar.enabled`` to ``true`` to expose the option in the web UI.
+
+.. code-block:: yaml
+
+   holiday_calendar:
+     enabled: true
+     file: /etc/moira/holidays.ics
+     exclude_summaries:
+       - Working Saturday
+
+Use explicit all-day events, one per holiday or date range. For example,
+``DTSTART;VALUE=DATE:20270101`` marks January 1 as a holiday. The optional
+``exclude_summaries`` list skips events whose ``SUMMARY`` exactly matches
+one of the listed titles.
+
 Remote API
 ----------
 

@@ -160,12 +160,20 @@ If the trigger has **all single** targets, there will always be one metric whose
 .. image:: ../_static/advanced_trigger_example_4.png
    :alt: advanced trigger fourth example
 
+.. _trigger-description-templates:
+
 Templates
 ~~~~~~~~~~~~~~~~~
 
 The template is supported by Moira, the template implements data-driven templates for generating textual output.
 Information about how to program the templates themselves, see the `documentation. <https://golang.org/pkg/html/template/>`_
 You can also use functions from `sprig-library. <https://pkg.go.dev/github.com/masterminds/sprig#section-readme>`_
+
+Open the preview in the **Description** field while creating or editing a
+trigger. It renders the current template and trigger name before you save.
+For a saved trigger, Moira uses up to three recent events. For a new trigger
+or one without recent events, the preview uses a sample ERROR event and
+labels the result as demo data.
 
 
 Data you can use:

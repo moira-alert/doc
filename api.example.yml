@@ -207,6 +207,10 @@ web:
 log:
   log_file: stdout
   log_level: info
+# Grafana Explore links for targets that use local Graphite metrics
+local:
+  grafana_url: "https://grafana.example.com"
+  grafana_datasource_id: "graphite-local"
 # This section configures the list of graphite remote triggers sources.
 # See https://moira.readthedocs.io/en/latest/installation/configuration.html#graphite-remote-triggers-checker for further information
 # Used to be `remote` and contain only one source before v2.10
@@ -217,6 +221,8 @@ graphite_remote:
     cluster_id: default
     # Cluster name to be displayed in UI
     cluster_name: Graphite Remote
+    grafana_url: "https://grafana.example.com"
+    grafana_datasource_id: "graphite-prod"
     # URL of Graphite HTTP API: graphite-web, carbonapi, etc.
     # Specify full URL including '/render'
     url: "http://graphite.example.com/render"
@@ -281,6 +287,8 @@ prometheus_remote:
     cluster_id: default
     # Cluster name to be displayed in UI
     cluster_name: Prometheus Remote
+    grafana_url: "https://grafana.example.com"
+    grafana_datasource_id: "prometheus-prod"
     # URL of Prometheus HTTP API: Prometheus or VMSelect
     # Only domain name must be specified, no URL-path
     url: https://prometheus.example.com
