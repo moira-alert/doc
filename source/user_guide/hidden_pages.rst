@@ -67,3 +67,15 @@ As soon as you've set up your triggers, contact and subscriptions you may want t
 what triggers generate more events than others.
 With ``/noisiness`` you can find how many events each trigger has generated.
 If authorization is enabled this page is available only for admins.
+
+
+.. _heavy-triggers:
+
+Heavy Triggers
+--------------
+
+Open ``/heavy-triggers`` to find triggers whose last check covered a large
+number of metrics. Set the **Minimum metrics count** slider. For example, a
+value of 100 lists triggers with more than 100 metrics in their last check.
+The equivalent API request is ``GET /api/trigger/heavy?from=100``.
+With authorization enabled, only administrators can access this page.

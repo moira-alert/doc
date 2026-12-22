@@ -1,0 +1,30 @@
+2.18.0
+======
+
+What's Changed
+--------------
+
+* :ref:`Preview a trigger description <trigger-description-templates>` with
+  recent events or demo data before saving it.
+  `#1301 <https://github.com/moira-alert/moira/pull/1301>`_
+* :ref:`Load a holiday calendar <holiday-calendar-config>` to suppress
+  trigger events or defer subscription notifications on holidays.
+  `#1297 <https://github.com/moira-alert/moira/pull/1297>`_
+* :ref:`Configure Grafana Explore links <grafana-explore-links>` per metric
+  source to open a target query from Moira.
+  `#1296 <https://github.com/moira-alert/moira/pull/1296>`_
+* :ref:`Set firing and recovery delays <alert-timing>` independently for
+  WARN and ERROR. A trigger with only an ERROR threshold stays OK while
+  its firing delay elapses.
+  `#1291 <https://github.com/moira-alert/moira/pull/1291>`_,
+  `#1295 <https://github.com/moira-alert/moira/pull/1295>`_
+* :ref:`Find heavy triggers <heavy-triggers>` by the number of metrics in
+  their last check.
+  `#1269 <https://github.com/moira-alert/moira/pull/1269>`_,
+  `#1276 <https://github.com/moira-alert/moira/pull/1276>`_
+* :ref:`Assign a team to a trigger <trigger-team>` and search for triggers
+  by team ID.
+  `#1260 <https://github.com/moira-alert/moira/pull/1260>`_,
+  `#1263 <https://github.com/moira-alert/moira/pull/1263>`_
+
+`Full changelog <https://github.com/moira-alert/moira/compare/v2.17.0...v2.18.0>`_

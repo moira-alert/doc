@@ -29,6 +29,9 @@ You can even use Graphite functions like
 ``movingAverage(DevOps.my_server.hdd.freespace_mbytes, 10)``. Moira understands
 everything that Graphite itself understands. See appropriate documentation_.
 
+If your cluster has :ref:`grafana-explore-links` configured, use the
+Grafana icon beside a target to open its query in Explore.
+
 
 Thresholds
 ----------
@@ -47,6 +50,50 @@ should make error threshold greater than warning and select
   You can set only one threshold. For example, you can set WARNING equal to 50000, omit ERROR and select ``Watch for value falling``.
   In this case you will receive only WARNING messages when free space goes under 50GB and never receive ERROR messages.
   You can also do vise versa: set ERROR and omit WARNING.
+
+
+.. _alert-timing:
+
+Alert Timing
+------------
+
+Use **Alert timing** in the trigger editor to ignore brief threshold
+crossings or keep an alert active through a short recovery. Moira tracks
+WARN and ERROR independently for each metric. All four settings take
+non-negative whole seconds and default to zero (an immediate transition).
+
+================= ========================= =============================
+State             Fire after                Keep firing
+================= ========================= =============================
+WARN              ``warn_for``              ``warn_keep_firing_for``
+ERROR             ``error_for``             ``error_keep_firing_for``
+================= ========================= =============================
+
+**Fire after** is the time the condition must hold continuously before the
+state becomes active. **Keep firing** is the time the condition must stay
+clear before an active state ends. If the condition returns during that
+period, the alert stays active and the recovery timer resets.
+
+For example, on a rising trigger with only an ERROR threshold, set
+``error_for`` to 120 and ``error_keep_firing_for`` to 60. The metric stays
+OK until it has met the error condition for two minutes. It then goes
+directly to ERROR and returns to OK after a full minute below the threshold.
+
+When both thresholds are set, time spent beyond the ERROR threshold also
+counts toward WARN. A metric can therefore enter WARN while ERROR is
+pending. If both states are active, ERROR takes precedence. NODATA and
+EXCEPTION take effect immediately and reset the timers.
+
+
+.. _trigger-team:
+
+Team
+----
+
+If you belong to a team, you can select it in the trigger editor's **Team**
+field. The trigger stores the selected team's ID in the optional ``team_id``
+field. To find its triggers through the API, use
+``GET /api/trigger/search?teamID=<team-id>``.
 
 
 Tags
