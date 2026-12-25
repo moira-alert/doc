@@ -183,9 +183,9 @@ one of the listed titles.
 Plotting
 --------
 
-Both ``api.yml`` and ``notifier.yml`` accept an optional top-level ``plotting``
-section that overrides the default curve color palette used by generated graphs.
-The same section can be configured independently in each service:
+Add an optional top-level ``plotting`` section to ``api.yml`` and
+``notifier.yml`` to override the default curve color palette used by generated
+graphs. Configure the section independently in each service:
 
 .. code-block:: yaml
 
@@ -194,12 +194,12 @@ The same section can be configured independently in each service:
        - "#89da59"
        - "#90afc5"
 
-Colors are hex strings with or without a leading ``#``. If ``palette`` is empty
-or omitted, the default palette of the selected ``light`` or ``dark`` theme is
-used. The palette repeats when there are more curves than colors. A subscription
-can define its own ``plotting.palette`` in the Web UI or API, which takes
-precedence over the instance-wide palette. The render API also accepts a
-comma-separated palette query parameter for a single request:
+Specify colors as hex strings with or without a leading ``#``. Leave ``palette``
+empty or omit it to use the default palette of the selected ``light`` or ``dark``
+theme. The palette repeats when there are more curves than colors. Define
+``plotting.palette`` on a subscription in the Web UI or API to override the
+instance-wide palette. Override colors for a single render API request with a
+comma-separated query parameter:
 ``GET /api/trigger/{triggerId}/render?theme=light&palette=ff0000,00ff00``.
 See :ref:`subscriptions-plotting` for subscription-level settings.
 

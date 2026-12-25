@@ -47,19 +47,19 @@ there is also two different time ranges will be used according to trigger type:
   Otherwise first and last events times will form the window.
 
 Enable ``Add graph to notification`` to attach a timeseries graph to notifications
-sent by the subscription. The subscription's ``plotting`` settings contain:
+sent by the subscription. The subscription ``plotting`` settings contain:
 
-- ``enabled`` — whether notifications include a graph;
+- ``enabled`` — include a graph in notifications;
 - ``theme`` — graph style preset: ``light`` or ``dark``;
 - ``palette`` — optional list of custom curve colors in hex format, for example
-  ``["#89da59", "#90afc5", "#375e97"]``. Colors may be specified with or without
-  a leading ``#``. The palette is applied to curves in order and repeats when
-  there are more series than colors. Leave the palette empty to use the default
-  or instance-global palette.
+  ``["#89da59", "#90afc5", "#375e97"]``. Specify colors with or without a
+  leading ``#``. Apply the palette to curves in order; it repeats when there are
+  more series than colors. Leave the palette empty to use the instance-global
+  palette or theme default.
 
-The Web UI provides controls to choose the graph theme and edit the palette
-when plotting is enabled for a subscription. The same settings can be managed
-through the API, for example:
+Use the Web UI to choose the graph theme and edit the palette when plotting is
+enabled for a subscription. Manage the same settings through the API, for
+example:
 
 .. code-block:: json
 
