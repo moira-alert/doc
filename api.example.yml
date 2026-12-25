@@ -61,6 +61,11 @@ telemetry:
     prefix: DevOps.moira
     # Metrics sending interval
     interval: 60s
+# Optional custom colors for plot curves. If omitted or empty, the theme default palette is used.
+plotting:
+  palette:
+    - "#89da59"
+    - "#90afc5"
 api:
   # Api local network address. Default is ':8081' so api will be available at http://moira.company.com:8081/api
   listen: ":8081"

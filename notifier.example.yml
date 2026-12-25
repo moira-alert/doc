@@ -62,6 +62,11 @@ telemetry:
     prefix: DevOps.moira
     # Metrics sending interval
     interval: 60s
+# Optional custom colors for plot curves. If omitted or empty, the theme default palette is used.
+plotting:
+  palette:
+    - "#89da59"
+    - "#90afc5"
 notifier:
   # Soft timeout to start retrying to send notification after single failed attempt
   sender_timeout: 10s

@@ -178,6 +178,31 @@ Use explicit all-day events, one per holiday or date range. For example,
 ``exclude_summaries`` list skips events whose ``SUMMARY`` exactly matches
 one of the listed titles.
 
+.. _plotting-configuration:
+
+Plotting
+--------
+
+Both ``api.yml`` and ``notifier.yml`` accept an optional top-level ``plotting``
+section that overrides the default curve color palette used by generated graphs.
+The same section can be configured independently in each service:
+
+.. code-block:: yaml
+
+   plotting:
+     palette:
+       - "#89da59"
+       - "#90afc5"
+
+Colors are hex strings with or without a leading ``#``. If ``palette`` is empty
+or omitted, the default palette of the selected ``light`` or ``dark`` theme is
+used. The palette repeats when there are more curves than colors. A subscription
+can define its own ``plotting.palette`` in the Web UI or API, which takes
+precedence over the instance-wide palette. The render API also accepts a
+comma-separated palette query parameter for a single request:
+``GET /api/trigger/{triggerId}/render?theme=light&palette=ff0000,00ff00``.
+See :ref:`subscriptions-plotting` for subscription-level settings.
+
 Remote API
 ----------
 
